@@ -3,3 +3,4 @@ test.js
 dbg.js
 package.json
 package-lock.json
+deploy.sh
