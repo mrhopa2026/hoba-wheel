@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A0C14">
+<title>إيه جايزتك من مستر هوبا؟</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-glow"></div>
+  <div class="bg-lines" aria-hidden="true"></div>
+</div>
+
+<header class="hero">
+  <div class="brand"><span class="brand-dot"></span> مستر هوبا <span class="brand-sep">•</span> لغة عربية</div>
+  <h1 class="headline">إيه يا ترى... إيه جايزتك من <span class="nowrap">مستر هوبا؟</span></h1>
+  <p class="sub">لعبة الإعراب من مطوية «إزاي تعرف تعرب». كل إجابة صح بتلف عجلة الجوايز.</p>
+</header>
+
+<main class="stage" id="stage">
+
+  <aside class="portrait" id="portrait">
+    <div class="portrait-frame">
+      <img src="assets/hoba-photo.png" alt="مستر هوبا" id="hobaPhoto">
+    </div>
+    <div class="portrait-plate">
+      <strong>مستر هوبا</strong>
+      <span>معلم اللغة العربية</span>
+    </div>
+  </aside>
+
+  <section class="play" id="play">
+
+    <!-- START -->
+    <div class="view" id="view-start">
+      <div class="start-wheel">
+        <div class="wheel-shell small" id="teaserShell">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel" id="teaserWheel"></div>
+          <div class="wheel-hub static">جايزة</div>
+        </div>
+      </div>
+      <div class="start-body">
+        <h2 class="start-title">اختار الجزئية وابدأ</h2>
+        <p class="start-note">٣ أسئلة في كل جزئية. الإجابة الغلط مش بتخصم، تقدر تجرب تاني.</p>
+        <div class="chips" id="sectionChips"></div>
+        <button class="btn btn-gold btn-big" id="btnPlayAll">العب كل الجزئيات بالترتيب</button>
+      </div>
+    </div>
+
+    <!-- QUESTION -->
+    <div class="view" id="view-quiz" hidden>
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <span class="pill" id="qSection">الجزئية</span>
+          <span class="pill pill-ghost" id="qCounter">سؤال ١ من ٣</span>
+        </div>
+        <div class="dots" id="qDots"></div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="qOptions"></div>
+        <div class="feedback" id="qFeedback" hidden>
+          <span class="feedback-icon">✓</span>
+          <span id="qWhy"></span>
+        </div>
+      </div>
+
+      <div class="quiz-foot">
+        <button class="btn btn-ghost" id="btnQuit">رجوع للجزئيات</button>
+        <div class="score-mini">جوايزك: <strong id="scoreMini">٠</strong></div>
+      </div>
+    </div>
+
+    <!-- WHEEL -->
+    <div class="view" id="view-wheel" hidden>
+      <div class="wheel-stage">
+        <div class="wheel-copy">
+          <span class="pill pill-gold" id="wheelKicker">إجابة صح</span>
+          <h2 class="wheel-title">يلا لف العجلة</h2>
+          <p class="wheel-sub" id="wheelSub">واستلم جايزتك من مستر هوبا</p>
+        </div>
+
+        <div class="wheel-shell" id="wheelShell">
+          <div class="wheel-pointer" aria-hidden="true"><svg viewBox="0 0 24 34"><path d="M12 34 2 12a10 10 0 1 1 20 0Z"/></svg></div>
+          <div class="wheel" id="wheel"></div>
+          <button class="wheel-hub" id="btnSpin" type="button">لف</button>
+        </div>
+
+        <div class="prize-banner" id="prizeBanner" hidden>
+          <span class="prize-label">جايزتك</span>
+          <strong class="prize-name" id="prizeName"></strong>
+        </div>
+
+        <button class="btn btn-gold btn-big" id="btnNext" hidden>كمّل</button>
+      </div>
+    </div>
+
+    <!-- SECTION DONE -->
+    <div class="view" id="view-done" hidden>
+      <div class="done-card">
+        <div class="done-badge">✓</div>
+        <h2 class="done-title" id="doneTitle">خلصت الجزئية</h2>
+        <p class="done-sub" id="doneSub"></p>
+        <div class="done-actions">
+          <button class="btn btn-gold" id="btnNextSection">الجزئية اللي بعدها</button>
+          <button class="btn btn-ghost" id="btnBackStart">كل الجزئيات</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="foot">
+  <span>مستر هوبا • معلم اللغة العربية</span>
+  <button class="gear" id="btnSettings" type="button" aria-label="إعدادات">⚙ إعدادات</button>
+</footer>
+
+<!-- SETTINGS -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="إعدادات اللعبة">
+    <div class="modal-head">
+      <h3>إعدادات اللعبة</h3>
+      <button class="modal-x" id="btnCloseSettings" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div class="tabs">
+      <button class="tab is-on" data-tab="prizes" type="button">الجوايز</button>
+      <button class="tab" data-tab="questions" type="button">الأسئلة</button>
+      <button class="tab" data-tab="help" type="button">طريقة التعديل</button>
+    </div>
+
+    <div class="tab-body" id="tab-prizes">
+      <p class="hint">كل سطر = جايزة واحدة على العجلة. من ٢ لـ ١٢ جايزة.</p>
+      <textarea id="prizesText" rows="8" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btnSavePrizes" type="button">حفظ الجوايز</button>
+        <button class="btn btn-ghost" id="btnResetPrizes" type="button">رجّع الجوايز الأصلية</button>
+      </div>
+    </div>
+
+    <div class="tab-body" id="tab-questions" hidden>
+      <p class="hint">الأسئلة بصيغة JSON. عدّل النص أو الاختيارات، وخلي بالك إن <code>correct</code> هو رقم الإجابة الصح (يبدأ من ٠).</p>
+      <textarea id="questionsText" rows="14" spellcheck="false" dir="ltr"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btnSaveQuestions" type="button">حفظ الأسئلة</button>
+        <button class="btn btn-ghost" id="btnResetQuestions" type="button">رجّع الأسئلة الأصلية</button>
+      </div>
+      <p class="hint" id="qSaveMsg" hidden></p>
+    </div>
+
+    <div class="tab-body" id="tab-help" hidden>
+      <ul class="help-list">
+        <li><strong>الجوايز:</strong> افتح «إعدادات» ← «الجوايز»، اكتب كل جايزة في سطر، واضغط حفظ. بتتحفظ على الجهاز اللي بتفتح منه.</li>
+        <li><strong>الأسئلة:</strong> من «الأسئلة» تقدر تعدّل نص السؤال والاختيارات وسبب الإجابة. أي تعديل بيظهر على طول بعد الحفظ.</li>
+        <li><strong>ملفات الموقع:</strong> الجوايز والأسئلة الأصلية موجودة في ملف <code>data.js</code> — أي تعديل فيه بيتغير لكل الأجهزة.</li>
+        <li><strong>رجوع للأصل:</strong> زر «رجّع الأصلي» بيمسح تعديلات الجهاز ويرجع لملف <code>data.js</code>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
